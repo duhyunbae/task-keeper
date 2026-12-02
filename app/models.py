@@ -31,6 +31,6 @@ class Task(Base):
         DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
     )
 
-    # 기본 lazy 로딩(select). 목록을 만든 뒤 task마다 task.tags에 접근하면
-    # 태그 조회 쿼리가 task 개수만큼 따로 실행됩니다(N+1).
+    # 기본은 lazy 로딩(select)입니다. 여러 Task를 조회할 때는
+    # selectinload(Task.tags)로 함께 불러와야 N+1을 피할 수 있습니다.
     tags = relationship("Tag", secondary=task_tags, lazy="select")
